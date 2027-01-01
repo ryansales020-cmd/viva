@@ -149,5 +149,6 @@ function closeMenu(){$('menuButton').setAttribute('aria-expanded','false');docum
 $('menuButton').addEventListener('click',()=>{const open=!document.body.classList.contains('menu');document.body.classList.toggle('menu',open);$('menuButton').setAttribute('aria-expanded',String(open));});$('scrim').addEventListener('click',closeMenu);$('navigation').addEventListener('click',e=>{if(e.target.closest('a'))closeMenu();});window.addEventListener('keydown',e=>{if(e.key==='Escape')closeMenu();});
 render();
 </script>
+<link rel="stylesheet" href="tema.css"><script src="tema.js"></script>
 </body>
 </html>

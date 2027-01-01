@@ -170,5 +170,6 @@ function render(){const thisMonth=iso().slice(0,7),monthCount=entries.filter(x=>
 $('addButton').onclick=()=>openEntry();$('exportButton').onclick=()=>exportJSON('viva-diario-backup.json',entries);['search','moodFilter','monthFilter'].forEach(id=>$(id).addEventListener('input',render));$('entries').addEventListener('click',e=>{const a=e.target.closest('[data-edit]'),d=e.target.closest('[data-delete]');if(a)openEntry(entries.find(x=>x.id===a.dataset.edit));if(d&&confirm('Excluir esta entrada permanentemente deste navegador?')){entries=entries.filter(x=>x.id!==d.dataset.delete);save();render()}});$('itemForm').addEventListener('submit',e=>{e.preventDefault();const id=$('itemId').value,old=entries.find(x=>x.id===id),x={id:id||uid(),title:$('title').value.trim(),date:$('date').value,mood:$('mood').value,category:$('category').value,tags:$('tags').value.split(',').map(s=>s.trim()).filter(Boolean),content:$('content').value.trim(),createdAt:old?.createdAt||new Date().toISOString(),updatedAt:new Date().toISOString()};if(old)entries=entries.map(v=>v.id===id?x:v);else entries.push(x);if(save()){closeDialog('itemDialog');render()}});render();
 
 </script>
+<link rel="stylesheet" href="tema.css"><script src="tema.js"></script>
 </body>
 </html>
