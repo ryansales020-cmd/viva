@@ -3,188 +3,111 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Viva — Relatórios</title>
-<meta name="claude:search" content="Viva é um painel pessoal para acompanhar o ano de 2027: hábitos, metas, finanças, agenda, aprendizado, diário, projetos, memórias e relatórios. Tem menu lateral, cartões, gráficos e um mapa do ano dia a dia, em tons de verde. Usa dados de exemplo.">
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&display=swap" rel="stylesheet">
+<title>Viva — Minha vida em 2027</title>
+<meta name="description" content="Viva: espaço pessoal para organizar hábitos, metas, finanças, agenda, aprendizado, diário, projetos e memórias em 2027.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&display=swap" rel="stylesheet">
 <style>
-:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light;
---bg:#f3f6f3;--card:#fff;--ink:#17241c;--mut:#5d6b63;--line:#dfe7e1;--g:#1f6b4a;--g2:#8fc3a3;--soft:#e4f0e8;--side:#123020}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0e1511;--card:#16201a;--ink:#e7efe9;--mut:#97a69d;--line:#28362e;--g:#72cb9d;--g2:#3d7a5b;--soft:#1e3127;--side:#09110c}}
-:root[data-theme="dark"]{color-scheme:dark;--bg:#0e1511;--card:#16201a;--ink:#e7efe9;--mut:#97a69d;--line:#28362e;--g:#72cb9d;--g2:#3d7a5b;--soft:#1e3127;--side:#09110c}
-html{scroll-padding-top:env(safe-area-inset-top,0px)}
-*{box-sizing:inherit;margin:0;padding:0}
-:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-body{background:var(--bg);color:var(--ink);font:15px/1.5 "Bricolage Grotesque",system-ui,sans-serif}
-.app{display:grid;grid-template-columns:230px minmax(0,1fr);min-height:100vh}
-aside{background:var(--side);color:#c9ded0;padding:24px 14px;position:sticky;top:0;height:100vh;overflow:auto}
-.logo{font-size:30px;font-weight:800;color:#fff;padding:0 12px 20px;letter-spacing:-.03em}
-nav a{display:flex;gap:12px;align-items:center;padding:9px 12px;border-radius:10px;color:inherit;text-decoration:none}
-nav a:hover{background:#ffffff12}
-nav a[aria-current]{background:#e4f0e8;color:#123020;font-weight:600}
-:focus-visible{outline:2px solid var(--g);outline-offset:2px}
-aside :focus-visible{outline-color:#fff}
-main{padding:30px clamp(16px,3vw,40px);max-width:1240px}
-header{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:end;margin-bottom:22px}
-h1{font-size:clamp(26px,3.4vw,36px);font-weight:800;letter-spacing:-.025em;line-height:1.15}
-h2{font-size:17px;font-weight:600;margin-bottom:12px;display:flex;justify-content:space-between;gap:8px}
-h2 a{font-size:13px;color:var(--g)}
-.tag{font-size:12px;border:1px dashed var(--g);color:var(--g);padding:3px 10px;border-radius:99px}
-.mut{color:var(--mut);font-size:13px;font-weight:400}
-.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px}
-.card{grid-column:span 6;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;min-width:0}
-.s3{grid-column:span 3}.s4{grid-column:span 4}.s8{grid-column:span 8}.s12{grid-column:span 12}
-.num{font-size:30px;font-weight:800;line-height:1.3}
-.hero{display:grid;grid-template-columns:minmax(150px,1fr) minmax(0,580px);gap:24px;align-items:center;border-radius:24px}
-.big{font-size:76px;font-weight:800;line-height:1;letter-spacing:-.05em;color:var(--g)}
-.ano{display:grid;grid-template-columns:28px repeat(31,minmax(0,1fr));gap:3px;align-items:center;font-size:11px;color:var(--mut);margin-bottom:8px}
-.ano i{aspect-ratio:1;border-radius:50%}
-.ano .a{background:var(--soft)}.ano .b{background:var(--g2)}.ano .c{background:var(--g)}
-.ano .f{box-shadow:inset 0 0 0 1px var(--line)}.ano .h{outline:2px solid var(--ink);outline-offset:1px}
-.row{display:flex;gap:12px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
-.row:first-of-type{border:0}
-.row>div{flex:1;min-width:0}
-strong{font-weight:600}
-label.row{cursor:pointer}
-input{width:19px;height:19px;accent-color:var(--g);flex:none}
-input:checked+div strong{text-decoration:line-through;color:var(--mut)}
-.bar{height:7px;background:var(--soft);border-radius:9px;overflow:hidden;margin-top:6px}
-.bar b{display:block;height:100%;background:var(--g)}
-.day{flex:none;width:44px;text-align:center;background:var(--soft);border-radius:10px;padding:4px 0;font-size:12px;line-height:1.2}
-.day b{display:block;font-size:18px}
-.chart{display:flex;gap:8px;height:150px}
-.chart>div{flex:1;display:flex;flex-direction:column;text-align:center;font-size:12px;color:var(--mut)}
-.chart span{flex:1;display:flex;gap:3px;justify-content:center;align-items:flex-end;margin-bottom:4px}
-.chart b{width:38%;max-width:20px;background:var(--g);border-radius:5px 5px 0 0}
-.chart b+b{background:var(--g2)}
-.leg i{display:inline-block;width:9px;height:9px;border-radius:3px;background:var(--g);margin:0 5px 0 0}
-.leg i+i,.leg .d{background:var(--g2);margin-left:12px}
-.mob,.scrim{display:none}
-@media (max-width:1100px){.card,.s4,.s8{grid-column:span 12}.s3{grid-column:span 6}}
-@media (max-width:820px){
-.app{display:block}
-aside{position:fixed;inset:0 auto 0 0;height:auto;width:250px;z-index:20;transform:translateX(-100%);visibility:hidden;transition:transform .2s;padding-top:calc(20px + env(safe-area-inset-top,0px));padding-bottom:calc(20px + env(safe-area-inset-bottom,0px))}
-.menu aside{transform:none;visibility:visible}
-.menu .scrim{display:block;position:fixed;inset:0;background:#0007;z-index:15}
-.mob{display:flex;gap:14px;align-items:center;position:sticky;top:env(safe-area-inset-top,0px);z-index:11;background:var(--bg);border-bottom:1px solid var(--line);padding:10px 16px;font-size:21px;font-weight:800}
-.mob button{font:inherit;background:none;border:0;color:inherit;width:36px;cursor:pointer}
-body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:12}
-main{padding-top:20px}
-.hero{grid-template-columns:minmax(0,1fr)}
-.ano{gap:2px;grid-template-columns:24px repeat(31,minmax(0,1fr))}
-.card{padding:16px}
-}
-@media (prefers-reduced-motion:reduce){aside{transition:none!important}}
+:root{box-sizing:border-box;color-scheme:light;--bg:#f3f6f3;--card:#fff;--ink:#17241c;--mut:#647168;--line:#dfe7e1;--g:#1f6b4a;--g2:#8fc3a3;--soft:#e7f1e9;--side:#123020;--shadow:0 8px 28px #183b2510}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0e1511;--card:#16201a;--ink:#e7efe9;--mut:#a0afa6;--line:#2a3930;--g:#72cb9d;--g2:#3d7a5b;--soft:#1e3127;--side:#09110c;--shadow:0 8px 28px #0003}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0e1511;--card:#16201a;--ink:#e7efe9;--mut:#a0afa6;--line:#2a3930;--g:#72cb9d;--g2:#3d7a5b;--soft:#1e3127;--side:#09110c;--shadow:0 8px 28px #0003}
+*{box-sizing:inherit;margin:0;padding:0}html{scroll-behavior:smooth}body{min-height:100vh;background:var(--bg);color:var(--ink);font:15px/1.55 "Bricolage Grotesque",system-ui,sans-serif}
+a{color:inherit}.app{display:grid;grid-template-columns:248px minmax(0,1fr);min-height:100vh}
+aside{background:var(--side);color:#c9ded0;padding:25px 15px;position:sticky;top:0;height:100vh;overflow:auto;display:flex;flex-direction:column;z-index:20}
+.logo{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-size:30px;font-weight:800;letter-spacing:-.04em;padding:0 12px 26px}.logo-mark{display:grid;place-items:center;width:34px;height:34px;border-radius:11px;background:#e4f0e8;color:#123020;font-size:20px}
+.nav-label{padding:0 12px 9px;color:#8fac9a;text-transform:uppercase;letter-spacing:.1em;font-size:10px;font-weight:700}nav{display:grid;gap:5px}nav a{display:flex;gap:12px;align-items:center;padding:10px 12px;border-radius:11px;color:inherit;text-decoration:none;font-size:14px;transition:background .15s,color .15s}nav a:hover{background:#ffffff12}nav a[aria-current="page"]{background:#e4f0e8;color:#123020;font-weight:700}nav svg{width:18px;height:18px;flex:none}
+.side-foot{margin-top:auto;padding:22px 12px 4px;color:#8fac9a;font-size:12px}.side-foot strong{display:block;color:#d8e8dd;font-size:13px;margin-bottom:3px}
+.workspace{min-width:0}.mob{display:none}main{width:100%;max-width:1320px;padding:34px clamp(18px,3.5vw,48px) 56px;margin:0 auto}header{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin-bottom:26px}h1{font-size:clamp(28px,3vw,38px);font-weight:800;letter-spacing:-.04em;line-height:1.15}h2{font-size:17px;font-weight:700;letter-spacing:-.015em}p{color:var(--mut)}.subtitle{margin-top:7px;font-size:14px}.date{font-size:12px;color:var(--mut);white-space:nowrap}
+.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px}.card{grid-column:span 6;background:var(--card);border:1px solid var(--line);border-radius:17px;padding:21px;min-width:0;box-shadow:var(--shadow)}.s3{grid-column:span 3}.s4{grid-column:span 4}.s8{grid-column:span 8}.s12{grid-column:span 12}.card-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}.muted{font-size:13px;color:var(--mut)}.stat-value{font-size:31px;font-weight:800;line-height:1.25;letter-spacing:-.04em;margin:7px 0 3px}.stat-label{font-size:13px;color:var(--mut)}
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(230px,.9fr);gap:26px;align-items:center;padding:clamp(22px,3vw,34px);background:linear-gradient(125deg,var(--card),var(--soft));}.eyebrow{font-size:11px;color:var(--g);text-transform:uppercase;letter-spacing:.12em;font-weight:800;margin-bottom:9px}.hero h2{font-size:clamp(23px,2.6vw,32px);line-height:1.17;max-width:560px}.hero p{max-width:560px;margin-top:10px}.year-box{padding:19px;background:var(--card);border:1px solid var(--line);border-radius:15px}.year-row{display:flex;justify-content:space-between;gap:12px;align-items:baseline}.year-number{font-size:35px;font-weight:800;color:var(--g);letter-spacing:-.04em}.track{height:9px;background:var(--soft);border-radius:99px;overflow:hidden;margin:9px 0}.track span{height:100%;display:block;background:var(--g);border-radius:99px}.year-caption{font-size:12px;color:var(--mut)}
+.empty{min-height:116px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:18px;border:1px dashed var(--line);border-radius:12px;background:color-mix(in srgb,var(--bg) 60%,transparent)}.empty-icon{width:36px;height:36px;border-radius:12px;background:var(--soft);color:var(--g);display:grid;place-items:center;margin-bottom:9px}.empty-icon svg{width:19px;height:19px}.empty strong{font-size:14px}.empty p{font-size:12px;margin-top:3px;max-width:420px}.quicklinks{display:flex;flex-wrap:wrap;gap:9px;margin-top:15px}.quicklinks a,.text-link{color:var(--g);font-size:13px;font-weight:700;text-decoration:none}.quicklinks a{border:1px solid var(--line);border-radius:10px;padding:8px 11px;background:var(--card)}.quicklinks a:hover,.text-link:hover{text-decoration:underline}
+.tag{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:99px;padding:5px 10px;color:var(--mut);font-size:11px;font-weight:600}.dot{width:7px;height:7px;border-radius:50%;background:var(--g2)}
+:focus-visible{outline:2px solid var(--g);outline-offset:3px}.scrim{display:none}
+@media(max-width:1100px){.s3,.s4{grid-column:span 6}.s8{grid-column:span 12}}
+@media(max-width:820px){.app{display:block}aside{position:fixed;inset:0 auto 0 0;width:270px;height:100dvh;transform:translateX(-105%);visibility:hidden;transition:transform .2s,visibility .2s;padding-top:calc(22px + env(safe-area-inset-top));padding-bottom:calc(20px + env(safe-area-inset-bottom))}.menu aside{transform:translateX(0);visibility:visible}.menu .scrim{display:block;position:fixed;inset:0;background:#0008;z-index:15}.mob{display:flex;align-items:center;gap:13px;position:sticky;top:0;z-index:12;background:var(--bg);border-bottom:1px solid var(--line);padding:11px 17px;font-size:21px;font-weight:800}.mob button{width:36px;height:36px;border:0;border-radius:9px;background:var(--soft);color:var(--ink);font-size:21px;cursor:pointer}.mob .mini-mark{display:grid;place-items:center;width:27px;height:27px;border-radius:9px;background:var(--g);color:white;font-size:15px}main{padding:25px 17px 42px}header{align-items:flex-start;flex-direction:column;gap:9px}.date{white-space:normal}.hero{grid-template-columns:1fr;gap:18px}.s3,.s4,.s8,.card{grid-column:span 12}.card{padding:17px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
 </style>
 </head>
 <body>
 <div class="app">
-<aside id="side"><div class="logo">Viva</div><nav id="nav" aria-label="Seções"></nav></aside>
-<div>
-<div class="mob">Viva</div>
-<main id="main"></main>
+<aside id="sidebar" aria-label="Menu principal">
+  <a class="logo" href="index.html"><span class="logo-mark" aria-hidden="true">V</span>Viva</a>
+  <div class="nav-label">Seu espaço</div>
+  <nav id="navigation" aria-label="Páginas do Viva"></nav>
+  <div class="side-foot"><strong>Minha vida em 2027</strong>Um espaço para acompanhar sua evolução.</div>
+</aside>
+<div class="workspace">
+  <div class="mob"><button id="menuButton" type="button" aria-label="Abrir menu" aria-controls="sidebar" aria-expanded="false">☰</button><span class="mini-mark" aria-hidden="true">V</span>Viva</div>
+  <main id="main"></main>
 </div>
 </div>
-<div class="scrim" id="scrim"></div>
+<div class="scrim" id="scrim" aria-hidden="true"></div>
 <script>
-/* ========= 1. DADOS (trocar por banco de dados depois) ========= */
-const HOJE = new Date(2027,5,16); // data simulada; no futuro: new Date()
-const DADOS = {
- habitos:[["Beber 2 L de água","12 dias seguidos",1],["Ler por 20 minutos","8 dias seguidos",1],["Exercício físico","3 vezes nesta semana",1],["Meditar","5 dias seguidos",1],["Estudar inglês","21 dias até ontem",0],["Dormir antes das 23h","2 dias até ontem",0]],
- tarefas:[["Enviar relatório do projeto","Hoje, trabalho",0],["Pagar a internet","Amanhã, casa",0],["Marcar dentista","Sexta, saúde",0],["Revisar módulo 7 de inglês","Sábado, estudos",0],["Organizar fotos de maio","Domingo, pessoal",0]],
- metas:[["Ler 24 livros","11 de 24",46],["Guardar R$ 12.000","R$ 6.300 guardados",53],["Correr 10 km","Já chego a 6,5 km",65],["Inglês nível B2","Módulo 7 de 12",58],["Lançar meu portfólio","3 de 5 etapas",60]],
- agenda:[[16,"Reunião de planejamento","Hoje, 15h, on-line"],[18,"Aula de inglês","Sexta, 19h"],[20,"Corrida de 5 km","Domingo, 6h30"],[24,"Festa de São João","Quinta, 18h"]],
- conquistas:[["21 dias seguidos de inglês","15 de junho"],["Metade da meta de economia","5 de junho"],["10º livro concluído","28 de maio"],["Primeira corrida de 5 km","9 de maio"]],
- meses:["Jan","Fev","Mar","Abr","Mai","Jun"],
- receitas:[4200,4200,4500,4350,4800,4650], despesas:[3600,3300,3900,3150,3400,2810],
- evolucao:[52,61,58,70,74,81], semana:[5,4,3,4,6,5]
-};
-async function carregarDados(){ return DADOS; } // ponto de integração
-let D;
-
-/* ========= 2. COMPONENTES ========= */
-const card=(n,t,corpo,link)=>`<section class="card s${n}"><h2>${t}${link?`<a href="#${link}">Ver tudo</a>`:''}</h2>${corpo}</section>`;
-const barra=p=>`<div class="bar"><b style="width:${p}%"></b></div>`;
-const kpi=(t,v,s)=>`<section class="card s3"><div class="mut">${t}</div><div class="num">${v}</div><div class="mut">${s}</div></section>`;
-const linha=([t,s,x])=>`<div class="row"><div><strong>${t}</strong><div class="mut">${s}</div>${typeof x=='number'?barra(x):''}</div>${x===undefined?'':`<b>${typeof x=='number'?x+'%':x}</b>`}</div>`;
-const lista=(n,t,itens,link)=>card(n,t,itens.map(linha).join(''),link);
-const marcaveis=(k,n,t,link)=>card(n,t,D[k].map(([a,b,ok],i)=>`<label class="row"><input type="checkbox" data-k="${k}" data-i="${i}" ${ok?'checked':''}><div><strong>${a}</strong><div class="mut">${b}</div></div></label>`).join(''),link);
-const agenda=(n,link)=>card(n,'Próximos compromissos',D.agenda.map(([d,t,s])=>`<div class="row"><span class="day"><b>${d}</b>jun</span><div><strong>${t}</strong><div class="mut">${s}</div></div></div>`).join(''),link);
-const grafico=(rot,series,max)=>`<div class="chart">${rot.map((r,i)=>`<div title="${r}: ${series.map(s=>s[i]).join(' e ')}"><span>${series.map(s=>`<b style="height:${s[i]/max*100}%"></b>`).join('')}</span>${r}</div>`).join('')}</div>`;
-const feitos=()=>D.habitos.filter(h=>h[2]).length;
-const semana=n=>card(n,'Hábitos na semana',grafico(["Qui","Sex","Sáb","Dom","Seg","Ter","Qua"],[[...D.semana,feitos()]],6)+'<p class="mut">Hábitos cumpridos por dia, de um total de 6.</p>');
-const financas=(n,link)=>card(n,'Receitas e despesas',grafico(D.meses,[D.receitas,D.despesas],5000)+'<p class="mut leg"><i></i>Receitas<i></i>Despesas</p>',link);
-const evolucao=n=>card(n,'Hábitos cumpridos por mês (%)',grafico(D.meses,[D.evolucao],100)+'<p class="mut">De 52% em janeiro a 81% em junho.</p>');
-
-function mapaAno(){
- let h='';
- "Jan Fev Mar Abr Mai Jun Jul Ago Set Out Nov Dez".split(" ").forEach((nome,m)=>{
-  h+=`<span>${nome}</span>`;
-  for(let d=1;d<=31;d++){
-   const dt=new Date(2027,m,d);
-   let c='';
-   if(dt.getMonth()==m){const v=(m*7+d*13+m*d)%10; c=dt>HOJE?'f':v<2?'a':v<6?'b':'c'; if(+dt==+HOJE)c+=' h';}
-   h+=`<i class="${c}"></i>`;
-  }
- });
- return `<div class="ano" role="img" aria-label="Mapa dos dias de 2027">${h}</div>`;
+'use strict';
+const CURRENT_PAGE = 'relatorios';
+const PAGES = [
+  {id:'index',file:'index.html',name:'Visão Geral',icon:'<rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="5" rx="1.5"/><rect x="13" y="10" width="8" height="11" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/>',description:'Uma visão do que você está construindo ao longo do ano.'},
+  {id:'habitos',file:'habitos.html',name:'Hábitos',icon:'<path d="M20 7 10 17l-5-5"/><path d="M12 3a9 9 0 1 0 9 9"/>',description:'Acompanhe as pequenas ações que constroem sua rotina.'},
+  {id:'metas',file:'metas.html',name:'Metas',icon:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',description:'Defina objetivos e acompanhe cada etapa.'},
+  {id:'financas',file:'financas.html',name:'Finanças',icon:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M7 15h3"/>',description:'Organize suas entradas, despesas e planejamento financeiro.'},
+  {id:'agenda',file:'agenda.html',name:'Agenda',icon:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/>',description:'Visualize compromissos, tarefas e datas importantes.'},
+  {id:'aprendizado',file:'aprendizado.html',name:'Aprendizado',icon:'<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21z"/><path d="M4 5.5v13A2.5 2.5 0 0 1 6.5 16H20M8 7h8M8 10h6"/>',description:'Registre estudos, leituras, cursos e novas habilidades.'},
+  {id:'diario',file:'diario.html',name:'Diário',icon:'<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L8 18l-4 1 1-4Z"/>',description:'Guarde pensamentos, aprendizados e acontecimentos.'},
+  {id:'projetos',file:'projetos.html',name:'Projetos',icon:'<path d="M3 7h7l2 2h9v10H3z"/><path d="M3 7V5a2 2 0 0 1 2-2h4l2 2"/>',description:'Organize ideias, etapas e entregas.'},
+  {id:'memorias',file:'memorias.html',name:'Memórias',icon:'<path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"/>',description:'Registre momentos que você deseja lembrar.'},
+  {id:'relatorios',file:'relatorios.html',name:'Relatórios',icon:'<path d="M4 19V5M4 19h17"/><path d="M8 16v-5M13 16V7M18 16v-8"/>',description:'Acompanhe sua evolução com base nos registros.'}
+];
+// Estrutura inicial vazia: nenhum registro fictício é carregado.
+const DATA = {habitos:[],metas:[],receitas:[],despesas:[],compromissos:[],tarefas:[],aprendizados:[],entradasDiario:[],projetos:[],memorias:[]};
+const $ = id => document.getElementById(id);
+const count = key => DATA[key].length;
+const money = value => new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL'}).format(value);
+const stat = (label,value,detail='') => `<section class="card s3"><div class="stat-label">${label}</div><div class="stat-value">${value}</div>${detail?`<div class="muted">${detail}</div>`:''}</section>`;
+const empty = (title,description,icon='<path d="M12 5v14M5 12h14"/>') => `<div class="empty"><span class="empty-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${icon}</svg></span><strong>${title}</strong><p>${description}</p></div>`;
+const card = (title,body,span='s6') => `<section class="card ${span}"><div class="card-head"><h2>${title}</h2></div>${body}</section>`;
+const quick = links => `<div class="quicklinks">${links.map(([label,url])=>`<a href="${url}">${label} →</a>`).join('')}</div>`;
+function dashboard(){
+ const now = new Date();
+ const start = new Date(2027,0,1); const end = new Date(2028,0,1);
+ const day = now < start ? 0 : now >= end ? 365 : Math.floor((now-start)/86400000)+1;
+ const percent = Math.min(100,Math.max(0,day/365*100));
+ return `<section class="card s12 hero"><div><div class="eyebrow">Seu ano, suas escolhas</div><h2>Um novo ano para construir a vida que você deseja.</h2><p>Este é o seu espaço para organizar hábitos, metas, compromissos, aprendizados e momentos importantes de 2027. Comece adicionando seus próprios registros.</p>${quick([['Organizar hábitos','habitos.html'],['Definir metas','metas.html'],['Planejar a semana','agenda.html']])}</div><div class="year-box"><div class="year-row"><span class="muted">Seu ano em 2027</span><strong class="year-number">${Math.round(percent)}%</strong></div><div class="track"><span style="width:${percent}%"></span></div><div class="year-row"><span class="year-caption">${day ? `Dia ${day} de 365` : 'O ano ainda não começou'}</span><span class="year-caption">31 dez 2027</span></div></div></section>`+
+ stat('Hábitos cadastrados',count('habitos'))+stat('Metas cadastradas',count('metas'))+stat('Compromissos',count('compromissos'))+stat('Projetos ativos',count('projetos'))+
+ card('Hábitos',empty('Nenhum hábito cadastrado','Adicione hábitos que deseja acompanhar durante o ano.'),'s6')+
+ card('Metas',empty('Nenhuma meta cadastrada','Suas metas e seus progressos aparecerão aqui.'),'s6')+
+ card('Agenda',empty('Sua agenda está vazia','Quando você cadastrar compromissos, eles aparecerão nesta área.'),'s6')+
+ card('Finanças',empty('Sem movimentações registradas','Adicione receitas e despesas para acompanhar seu planejamento.'),'s6')+
+ card('Comece por aqui',`<p class="muted">Escolha uma área para preencher primeiro. Você pode voltar à Visão Geral sempre que quiser.</p>${quick([['Hábitos','habitos.html'],['Metas','metas.html'],['Finanças','financas.html'],['Agenda','agenda.html'],['Aprendizado','aprendizado.html'],['Projetos','projetos.html']])}`,'s12');
 }
-
-/* ========= 3. PÁGINAS ========= */
-function visaoGeral(){
- const dia=Math.round((HOJE-new Date(2027,0,1))/864e5)+1;
- const pend=D.tarefas.filter(t=>!t[2]);
- return `<section class="card s12 hero"><div><h2>Progresso de 2027</h2><div class="big">${Math.round(dia/365*100)}%</div><p>Dia ${dia} de 365</p><p class="mut">Ainda há ${365-dia} dias pela frente.</p></div>
- <div>${mapaAno()}<p class="mut">Cada ponto é um dia. Quanto mais escuro, mais hábitos cumpridos.</p></div></section>`
- +kpi('Hábitos hoje',feitos()+' de 6',barra(feitos()/6*100))
- +kpi('Tarefas pendentes',pend.length,pend.filter(t=>t[1].startsWith('Hoje')).length+' para hoje')
- +kpi('Metas em andamento',D.metas.length,'Progresso médio de 56%')
- +kpi('Saldo de junho','R$ 1.840','Até o dia 16')
- +marcaveis('habitos',4,'Hábitos de hoje','habitos')+marcaveis('tarefas',4,'Tarefas')+agenda(4,'agenda')
- +semana(4)+financas(8,'financas')
- +lista(6,'Metas em andamento',D.metas,'metas')+lista(6,'Conquistas recentes',D.conquistas.map(c=>[...c,'★']),'memorias');
+function pageContent(id){
+ switch(id){
+  case 'habitos': return stat('Hábitos cadastrados',count('habitos'))+stat('Registros de hoje',0)+stat('Hábitos concluídos hoje',0)+card('Seus hábitos',empty('Nenhum hábito cadastrado','Cadastre seu primeiro hábito para começar a acompanhar sua constância.'),'s12');
+  case 'metas': return stat('Metas cadastradas',count('metas'))+stat('Em andamento',0)+stat('Concluídas',0)+card('Suas metas',empty('Nenhuma meta cadastrada','Quando você definir seus objetivos, poderá acompanhar o progresso nesta página.'),'s12');
+  case 'financas': return stat('Receitas registradas',money(0))+stat('Despesas registradas',money(0))+stat('Saldo registrado',money(0))+card('Movimentações financeiras',empty('Nenhuma movimentação registrada','Suas receitas e despesas aparecerão aqui quando forem adicionadas.'),'s12');
+  case 'agenda': return stat('Compromissos',count('compromissos'))+stat('Tarefas',count('tarefas'))+stat('Itens concluídos',0)+card('Agenda e tarefas',empty('Sua agenda está vazia','Cadastre compromissos e tarefas para organizar seus dias.'),'s12');
+  case 'aprendizado': return stat('Itens de aprendizado',count('aprendizados'))+stat('Cursos',0)+stat('Livros',0)+card('Seu aprendizado',empty('Nenhum conteúdo cadastrado','Adicione cursos, livros, estudos ou habilidades que deseja desenvolver.'),'s12');
+  case 'diario': return stat('Entradas registradas',count('entradasDiario'))+stat('Entradas neste mês',0)+card('Seu diário',empty('Seu diário começa com uma página em branco','Registre acontecimentos, ideias, sentimentos e aprendizados quando desejar.'),'s12');
+  case 'projetos': return stat('Projetos cadastrados',count('projetos'))+stat('Em andamento',0)+stat('Concluídos',0)+card('Seus projetos',empty('Nenhum projeto cadastrado','Adicione um projeto para organizar suas etapas e acompanhar sua evolução.'),'s12');
+  case 'memorias': return stat('Memórias registradas',count('memorias'))+stat('Memórias neste mês',0)+card('Suas memórias',empty('Nenhuma memória registrada','Guarde fotos, acontecimentos e momentos importantes para revisitar no futuro.'),'s12');
+  case 'relatorios': return stat('Hábitos registrados',count('habitos'))+stat('Metas registradas',count('metas'))+stat('Projetos registrados',count('projetos'))+card('Sua evolução',empty('Ainda não há dados para gerar relatórios','Quando você começar a registrar suas atividades, seus indicadores aparecerão aqui.'),'s12');
+  default: return dashboard();
+ }
 }
-const stats=a=>a.map(([t,v])=>`<section class="card s4"><div class="mut">${t}</div><div class="num">${v}</div></section>`).join('');
-
-/* id: [nome, ícone, subtítulo, conteúdo]. Nova seção = nova entrada aqui. */
-const PAGINAS={
- 'visao-geral':['Visão Geral','M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z','',visaoGeral],
- habitos:['Hábitos','M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18M8 12l3 3 5-6','Consistência, um dia de cada vez.',()=>stats([['Maior sequência','21 dias'],['Média em junho','81%'],['Hábitos ativos','6']])+marcaveis('habitos',6,'Hábitos de hoje')+semana(6)+evolucao(12)],
- metas:['Metas','M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8','O que você quer conquistar até 31 de dezembro.',()=>stats([['Em andamento','5'],['Concluídas','2'],['Progresso médio','56%']])+lista(12,'Metas em andamento',D.metas)],
- financas:['Finanças','M3 7h18v13H3zM3 7l13-4v4M15 13h3','Entradas, saídas e economia.',()=>stats([['Receitas em junho','R$ 4.650'],['Despesas em junho','R$ 2.810'],['Guardado no ano','R$ 6.300']])+financas(8)+lista(4,'Últimos lançamentos',[["Supermercado","14 de junho","− R$ 312"],["Internet","10 de junho","− R$ 110"],["Salário","5 de junho","+ R$ 4.200"]])],
- agenda:['Agenda','M4 6h16v14H4zM4 10h16M8 3v5M16 3v5','Seus próximos compromissos.',()=>agenda(8)+marcaveis('tarefas',4,'Tarefas')],
- aprendizado:['Aprendizado','M12 6C9 4 6 4 3 5v14c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1v14','Cursos, livros e idiomas.',()=>stats([['Horas no ano','124 h'],['Livros lidos','11'],['Cursos ativos','2']])+lista(12,'Em andamento',[["Inglês B2","Módulo 7 de 12",58],["Livro do mês","Página 140 de 256",55],["Curso de fotografia","Aula 4 de 10",40]])],
- diario:['Diário','M4 20l4-1L19 8l-3-3L5 16zM14 7l3 3','Um registro curto de cada dia.',()=>stats([['Registros no ano','98'],['Sequência','4 dias'],['Neste mês','11']])+lista(12,'Entradas recentes',[["Um dia produtivo","15 de junho. Terminei a parte mais difícil do projeto."],["Domingo tranquilo","13 de junho. Caminhada, almoço em família e leitura."],["Recomeço","10 de junho. Voltei a correr depois de uma semana."]])],
- projetos:['Projetos','M3 6h6l2 3h10v10H3z','Do primeiro passo à entrega.',()=>stats([['Ativos','3'],['Concluídos','1'],['Tarefas abertas','14']])+lista(12,'Projetos ativos',[["Portfólio pessoal","3 de 5 etapas",60],["Reforma do quarto","Falta a pintura",35],["Plataforma Viva","Interface inicial",15]])],
- memorias:['Memórias','M4 5h16v14H4zM4 16l5-5 4 4 3-3 4 4','Momentos que vale a pena guardar.',()=>lista(6,'Momentos de 2027',[["Virada do ano","1º de janeiro","♥"],["Viagem em família","Abril","♥"],["Primeira corrida de 5 km","9 de maio","♥"]])+lista(6,'Conquistas',D.conquistas.map(c=>[...c,'★']))],
- relatorios:['Relatórios','M4 20h16M7 17v-6M12 17V5M17 17v-9','Sua evolução mês a mês.',()=>stats([['Hábitos em junho','81%'],['Tarefas concluídas','143'],['Conquistas no ano','9']])+evolucao(6)+financas(6)]
-};
-
-/* Página independente: Relatórios */
-for (const key of Object.keys(PAGINAS)) { if (key !== "relatorios") delete PAGINAS[key]; }
-
-/* ========= 4. NAVEGAÇÃO ========= */
-const $=id=>document.getElementById(id);
-const rota=()=>PAGINAS.hasOwnProperty(location.hash.slice(1))?location.hash.slice(1):'visao-geral';
-$('nav').innerHTML=Object.entries(PAGINAS).map(([id,[n,icone]])=>`<a href="#${id}"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="${icone}"/></svg>${n}</a>`).join('');
 function render(){
- const id=rota(), [nome,,sub,conteudo]=PAGINAS[id];
- const data=HOJE.toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
- $('main').innerHTML=`<header><div><h1>${id=='visao-geral'?'Sua vida em 2027':nome}</h1><p class="mut">${sub||data[0].toUpperCase()+data.slice(1)}</p></div><span class="tag">Dados de exemplo</span></header><div class="grid">${conteudo()}</div>`;
- document.querySelectorAll('nav a').forEach(a=>a.hash=='#'+id?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+ const current = PAGES.find(page=>page.id===CURRENT_PAGE) || PAGES[0];
+ document.title = `Viva — ${current.name}`;
+ $('navigation').innerHTML = PAGES.map(page=>`<a href="${page.file}" ${page.id===CURRENT_PAGE?'aria-current="page"':''}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${page.icon}</svg><span>${page.name}</span></a>`).join('');
+ const now = new Date();
+ const date = now.toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+ $('main').innerHTML = `<header><div><h1>${current.name}</h1><p class="subtitle">${current.description}</p></div><span class="date">${date}</span></header><div class="grid">${pageContent(CURRENT_PAGE)}</div>`;
 }
-function menu(abrir){document.body.classList.toggle('menu',abrir);}
-
-$('scrim').onclick=()=>menu(false);
-$('nav').onclick=()=>menu(false);
-addEventListener('keydown',e=>{if(e.key=='Escape')menu(false)});
-addEventListener('hashchange',()=>{if(D){render();scrollTo(0,0)}});
-$('main').addEventListener('change',e=>{
- const {k,i}=e.target.dataset;
- D[k][i][2]=e.target.checked?1:0;
- render();
- document.querySelector(`[data-k="${k}"][data-i="${i}"]`).focus({preventScroll:true});
-});
-carregarDados().then(d=>{D=d;render()});
+function closeMenu(){document.body.classList.remove('menu');$('menuButton').setAttribute('aria-expanded','false');}
+$('menuButton').addEventListener('click',()=>{const open=!document.body.classList.contains('menu');document.body.classList.toggle('menu',open);$('menuButton').setAttribute('aria-expanded',String(open));});
+$('scrim').addEventListener('click',closeMenu);
+$('navigation').addEventListener('click',event=>{if(event.target.closest('a'))closeMenu();});
+addEventListener('keydown',event=>{if(event.key==='Escape')closeMenu();});
+render();
 </script>
 </body>
 </html>
