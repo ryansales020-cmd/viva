@@ -73,12 +73,41 @@ function dashboard(){
  const day = now < start ? 0 : now >= end ? 365 : Math.floor((now-start)/86400000)+1;
  const percent = Math.min(100,Math.max(0,day/365*100));
  return `<section class="card s12 hero"><div><div class="eyebrow">Seu ano, suas escolhas</div><h2>Um novo ano para construir a vida que você deseja.</h2><p>Este é o seu espaço para organizar hábitos, metas, compromissos, aprendizados e momentos importantes de 2027. Comece adicionando seus próprios registros.</p>${quick([['Organizar hábitos','habitos.html'],['Definir metas','metas.html'],['Planejar a semana','agenda.html']])}</div><div class="year-box"><div class="year-row"><span class="muted">Seu ano em 2027</span><strong class="year-number">${Math.round(percent)}%</strong></div><div class="track"><span style="width:${percent}%"></span></div><div class="year-row"><span class="year-caption">${day ? `Dia ${day} de 365` : 'O ano ainda não começou'}</span><span class="year-caption">31 dez 2027</span></div></div></section>`+
- stat('Hábitos cadastrados',count('habitos'))+stat('Metas cadastradas',count('metas'))+stat('Compromissos',count('compromissos'))+stat('Projetos ativos',count('projetos'))+
- card('Hábitos',empty('Nenhum hábito cadastrado','Adicione hábitos que deseja acompanhar durante o ano.'),'s6')+
- card('Metas',empty('Nenhuma meta cadastrada','Suas metas e seus progressos aparecerão aqui.'),'s6')+
- card('Agenda',empty('Sua agenda está vazia','Quando você cadastrar compromissos, eles aparecerão nesta área.'),'s6')+
- card('Finanças',empty('Sem movimentações registradas','Adicione receitas e despesas para acompanhar seu planejamento.'),'s6')+
- card('Comece por aqui',`<p class="muted">Escolha uma área para preencher primeiro. Você pode voltar à Visão Geral sempre que quiser.</p>${quick([['Hábitos','habitos.html'],['Metas','metas.html'],['Finanças','financas.html'],['Agenda','agenda.html'],['Aprendizado','aprendizado.html'],['Projetos','projetos.html']])}`,'s12');
+ resumo();
+}
+// Lê os registros salvos pelas outras páginas
+function resumo(){
+ const ler=(k,f=[])=>{try{return JSON.parse(localStorage.getItem('viva_'+k+'_v1'))??f}catch{return f}};
+ const arr=k=>{const v=ler(k);return Array.isArray(v)?v:[]};
+ const esc=v=>String(v??'').replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`);
+ const hoje=new Date().toLocaleDateString('en-CA'),mes=hoje.slice(0,7),ano=hoje.slice(0,4);
+ const data=s=>s?s.slice(8,10)+'/'+s.slice(5,7):'';
+ const pct=(a,b)=>b>0?Math.min(100,Math.round(a/b*100)):0;
+ const passos=l=>pct((l||[]).filter(x=>x.done).length,(l||[]).length);
+ const pm=g=>g.status==='completed'?100:g.trackingType==='steps'?passos(g.steps):pct(Number(g.currentValue)||0,Number(g.targetValue)||0);
+ const H=arr('habitos').filter(h=>h.status!=='paused'),feito=h=>(h.completions||[]).includes(hoje);
+ const G=arr('metas'),GA=G.filter(g=>!['completed','paused'].includes(g.status));
+ const A=arr('agenda').sort((a,b)=>`${a.date} ${a.time||''}`.localeCompare(`${b.date} ${b.time||''}`));
+ const T=A.filter(x=>x.kind==='task'&&!x.done),E=A.filter(x=>x.kind!=='task'&&!x.done&&x.date>=hoje);
+ const TX=((ler('financas',{})||{}).transactions||[]).filter(t=>String(t.date).startsWith(mes));
+ const soma=l=>l.reduce((n,t)=>n+(Number(t.amount)||0),0);
+ const rec=soma(TX.filter(t=>t.type==='income')),desp=soma(TX.filter(t=>t.type!=='income')),maior=Math.max(rec,desp);
+ const P=arr('projetos'),L=arr('aprendizado');
+ const min=L.flatMap(x=>x.sessions||[]).filter(s=>String(s.date).startsWith(ano)).reduce((n,s)=>n+(Number(s.minutes)||0),0);
+ const recentes=k=>arr(k).sort((a,b)=>String(b.date).localeCompare(String(a.date)));
+ const linha=(a,b,p)=>`<div style="padding:9px 0;border-bottom:1px solid var(--line)"><div style="display:flex;justify-content:space-between;gap:12px"><strong>${esc(a)}</strong><span class="muted">${esc(b)}</span></div>${p===undefined?'':`<div class="track" style="height:7px;margin-top:6px;background:var(--soft);border-radius:9px;overflow:hidden"><div style="height:100%;width:${p}%;background:var(--g)"></div></div>`}</div>`;
+ const bloco=(titulo,url,itens,vazio)=>card(titulo,(itens.length?itens.slice(0,5).join(''):empty(vazio,'O que você salvar aparece aqui.'))+quick([['Abrir',url]]));
+ return stat('Hábitos hoje',`${H.filter(feito).length} de ${H.length}`)+stat('Tarefas pendentes',T.length)+stat('Metas em andamento',GA.length)+stat('Saldo do mês',money(rec-desp))
+ +bloco('Hábitos de hoje','habitos.html',H.map(h=>linha(h.name,feito(h)?'✓ feito':'pendente')),'Nenhum hábito cadastrado')
+ +bloco('Tarefas pendentes','agenda.html',T.map(x=>linha(x.title,data(x.date))),'Nenhuma tarefa pendente')
+ +bloco('Metas','metas.html',GA.map(g=>linha(g.name,pm(g)+'%',pm(g))),'Nenhuma meta em andamento')
+ +bloco('Próximos compromissos','agenda.html',E.map(x=>linha(x.title,`${data(x.date)} ${x.time||''}`)),'Nenhum compromisso à frente')
+ +bloco('Finanças do mês','financas.html',TX.length?[linha('Receitas',money(rec),pct(rec,maior)),linha('Despesas',money(desp),pct(desp,maior))]:[],'Sem movimentações neste mês')
+ +bloco('Projetos','projetos.html',P.filter(p=>!['done','paused'].includes(p.status)).map(p=>linha(p.title,passos(p.tasks)+'%',passos(p.tasks))),'Nenhum projeto ativo')
+ +bloco('Aprendizado','aprendizado.html',L.length?[linha('Horas estudadas no ano',(min/60).toFixed(1).replace('.',',')+' h'),...L.filter(x=>x.status!=='done').map(x=>linha(x.title,x.status==='planned'?'planejado':'em andamento'))]:[],'Nada em andamento')
+ +bloco('Conquistas','metas.html',[...G.filter(g=>g.status==='completed').map(g=>linha(g.name,'meta concluída')),...P.filter(p=>p.status==='done').map(p=>linha(p.title,'projeto concluído'))],'Nenhuma conquista ainda')
+ +bloco('Diário','diario.html',recentes('diario').map(x=>linha(x.title||(x.content||'').slice(0,50),data(x.date))),'Nenhuma entrada ainda')
+ +bloco('Memórias','memorias.html',recentes('memorias').map(x=>linha(x.title,data(x.date))),'Nenhuma memória ainda');
 }
 function pageContent(id){
  switch(id){
@@ -108,7 +137,9 @@ $('scrim').addEventListener('click',closeMenu);
 $('navigation').addEventListener('click',event=>{if(event.target.closest('a'))closeMenu();});
 addEventListener('keydown',event=>{if(event.key==='Escape')closeMenu();});
 render();
+['pageshow','storage','focus'].forEach(e=>addEventListener(e,()=>render()));
 </script>
 <link rel="stylesheet" href="tema.css"><script src="tema.js"></script>
+<script src="ilha.js"></script>
 </body>
 </html>
