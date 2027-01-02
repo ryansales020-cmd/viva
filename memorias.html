@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Viva — Memórias | Minha vida em 2027</title>
+<title>Viva — Memórias | Minha vida em 2027</title><link rel="icon" href="favicon.ico" sizes="32x32"><link rel="icon" href="viva-icone.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="viva-icone-192.png"><link rel="manifest" href="manifest.webmanifest">
 <meta name="description" content="Viva: espaço pessoal para organizar hábitos, metas, finanças, agenda, aprendizado, diário, projetos e memórias em 2027.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -100,13 +100,13 @@ button{cursor:pointer}
 <body>
 <div class="app">
 <aside id="sidebar" aria-label="Menu principal">
-  <a class="logo" href="index.html"><span class="logo-mark" aria-hidden="true">V</span>Viva</a>
+  <a class="logo" href="index.html"><img src="viva-logo-branco.svg" alt="Viva" width="150" height="54"></a>
   <div class="nav-label">Seu espaço</div>
   <nav id="navigation" aria-label="Páginas do Viva"></nav>
   <div class="side-foot"><strong>Minha vida em 2027</strong>Um espaço para acompanhar sua evolução.</div>
 </aside>
 <div class="workspace">
-  <div class="mob"><button id="menuButton" type="button" aria-label="Abrir menu" aria-controls="sidebar" aria-expanded="false">☰</button><span class="mini-mark" aria-hidden="true">V</span>Viva</div>
+  <div class="mob"><button id="menuButton" type="button" aria-label="Abrir menu" aria-controls="sidebar" aria-expanded="false">☰</button><img src="viva-icone.svg" alt="" width="30" height="30">Viva</div>
   <main id="main"><header><div><h1>Memórias</h1><p class="subtitle">Guarde conquistas, experiências e momentos que deseja recordar.</p></div><span class="date" id="pageDate"></span></header>
 <div class="page-tools"><div class="actions"><button class="btn primary" id="addButton"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg> Guardar memória</button><button class="btn" id="exportButton">Exportar memórias</button></div><div class="filters"><input id="search" type="search" placeholder="Buscar por momento, local ou palavra..."><select id="categoryFilter"><option value="all">Todas as categorias</option><option>Conquistas</option><option>Viagens</option><option>Família e amizades</option><option>Estudos e projetos</option><option>Experiências</option><option>Datas especiais</option><option>Outros</option></select></div></div>
 <div class="grid" id="stats"></div><section class="card s12" style="margin-top:16px"><div class="card-head"><div><h2>Minha linha do tempo</h2><p class="muted">Momentos, pessoas e experiências que merecem permanecer.</p></div><span class="pill">Coleção pessoal</span></div><div class="memory-grid" id="items"></div></section>

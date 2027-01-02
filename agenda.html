@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Viva — Agenda | Minha vida em 2027</title>
+<title>Viva — Agenda | Minha vida em 2027</title><link rel="icon" href="favicon.ico" sizes="32x32"><link rel="icon" href="viva-icone.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="viva-icone-192.png"><link rel="manifest" href="manifest.webmanifest">
 <meta name="description" content="Viva: espaço pessoal para organizar hábitos, metas, finanças, agenda, aprendizado, diário, projetos e memórias em 2027.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -98,13 +98,13 @@ button{cursor:pointer}
 <body>
 <div class="app">
 <aside id="sidebar" aria-label="Menu principal">
-  <a class="logo" href="index.html"><span class="logo-mark" aria-hidden="true">V</span>Viva</a>
+  <a class="logo" href="index.html"><img src="viva-logo-branco.svg" alt="Viva" width="150" height="54"></a>
   <div class="nav-label">Seu espaço</div>
   <nav id="navigation" aria-label="Páginas do Viva"></nav>
   <div class="side-foot"><strong>Minha vida em 2027</strong>Um espaço para acompanhar sua evolução.</div>
 </aside>
 <div class="workspace">
-  <div class="mob"><button id="menuButton" type="button" aria-label="Abrir menu" aria-controls="sidebar" aria-expanded="false">☰</button><span class="mini-mark" aria-hidden="true">V</span>Viva</div>
+  <div class="mob"><button id="menuButton" type="button" aria-label="Abrir menu" aria-controls="sidebar" aria-expanded="false">☰</button><img src="viva-icone.svg" alt="" width="30" height="30">Viva</div>
   <main id="main"><header><div><h1>Agenda</h1><p class="subtitle">Planeje seus compromissos, tarefas e datas importantes.</p></div><span class="date" id="pageDate"></span></header>
 <div class="page-tools"><div class="actions"><button class="btn primary" id="addButton"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg> Novo compromisso</button><button class="btn" id="todayButton">Hoje</button></div><div class="filters"><input id="search" type="search" placeholder="Buscar compromisso ou tarefa..."><select id="kindFilter"><option value="all">Tudo</option><option value="event">Compromissos</option><option value="task">Tarefas</option></select><select id="statusFilter"><option value="all">Todos os status</option><option value="open">Em aberto</option><option value="done">Concluídos</option></select></div></div>
 <div class="grid" id="stats"></div><div class="grid" style="margin-top:16px"><section class="card s4"><div class="card-head"><h2>Calendário</h2><span class="pill">2027</span></div><div class="calendar-toolbar"><button class="btn small" id="prevMonth" aria-label="Mês anterior">‹</button><strong id="monthTitle"></strong><button class="btn small" id="nextMonth" aria-label="Próximo mês">›</button></div><div class="calendar" id="calendar"></div><p class="section-note">Selecione um dia para filtrar os itens da agenda.</p></section><section class="card s8"><div class="card-head"><div><h2 id="listTitle">Sua agenda</h2><p class="muted" id="listSubtitle">Compromissos e tarefas em ordem cronológica.</p></div><button class="btn small ghost" id="clearDay">Limpar data</button></div><div class="list-stack" id="items"></div></section></div>
